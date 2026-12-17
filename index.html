@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coffee Rating Application</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>☕ Coffee Rating App</h1>
+      <p>Rate your favorite coffees and read community reviews</p>
+      <div class="stats">
+        <span>Total Reviews: <strong id="total-reviews">0</strong></span>
+        <span>Average Rating: <strong id="avg-rating">0.0</strong> ★</span>
+      </div>
+    </header>
+
+    <section class="card form-section">
+      <h2>Add a Coffee Review</h2>
+      <form id="coffee-form">
+        <div class="form-group">
+          <label for="coffee-name">Coffee Name</label>
+          <input type="text" id="coffee-name" placeholder="e.g. Caramel Latte" required />
+        </div>
+
+        <div class="form-group">
+          <label for="coffee-shop">Cafe / Brand (Optional)</label>
+          <input type="text" id="coffee-shop" placeholder="e.g. Third Wave Coffee" />
+        </div>
+
+        <div class="form-group">
+          <label>Rating</label>
+          <div class="star-rating" id="star-rating">
+            <span data-value="1">★</span>
+            <span data-value="2">★</span>
+            <span data-value="3">★</span>
+            <span data-value="4">★</span>
+            <span data-value="5">★</span>
+          </div>
+          <input type="hidden" id="rating-value" value="5" />
+        </div>
+
+        <div class="form-group">
+          <label for="coffee-review">Short Review</label>
+          <textarea id="coffee-review" rows="3" placeholder="How was the taste, aroma, and texture?" required></textarea>
+        </div>
+
+        <button type="submit" class="btn">Submit Rating</button>
+      </form>
+    </section>
+
+    <section class="list-section">
+      <div class="list-header">
+        <h2>Coffee Ratings</h2>
+        <select id="filter-rating">
+          <option value="all">All Ratings</option>
+          <option value="5">5 Stars</option>
+          <option value="4">4 Stars</option>
+          <option value="3">3 Stars</option>
+          <option value="2">2 Stars</option>
+          <option value="1">1 Star</option>
+        </select>
+      </div>
+      <div id="coffee-list" class="coffee-list"></div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
